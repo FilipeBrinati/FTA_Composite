@@ -24,8 +24,6 @@ class FaultTreeGUI extends JFrame {
         add(resultado, BorderLayout.SOUTH);
     }
 
-    // Constrói recursivamente o DefaultMutableTreeNode.
-    // Importante: Para IntermediateEvent, criamos um nó para o evento e um nó filho separado para o Gate.
     private DefaultMutableTreeNode buildTree(Event event) {
         String label = formatLabel(event);
         DefaultMutableTreeNode node = new DefaultMutableTreeNode(label);
@@ -34,10 +32,8 @@ class FaultTreeGUI extends JFrame {
             IntermediateEvent ie = (IntermediateEvent) event;
             Gate g = ie.getGate();
 
-            // Nó representando o Gate (separado do IntermediateEvent)
             DefaultMutableTreeNode gateNode = new DefaultMutableTreeNode(formatLabel(g));
 
-            // filhos do gate são Events — recursão
             for (Event child : g.getChildren()) {
                 gateNode.add(buildTree(child));
             }
@@ -45,11 +41,9 @@ class FaultTreeGUI extends JFrame {
             node.add(gateNode);
         }
 
-        // BasicEvent não tem filhos
         return node;
     }
 
-    // Formatadores para Event e Gate (mostram o tipo)
     private String formatLabel(Event e) {
         if (e instanceof Root) {
             return e.getName() + " [Root]";
@@ -73,7 +67,6 @@ class FaultTreeGUI extends JFrame {
         }
     }
 
-    // Expande todos os nós (apenas para visualização inicial)
     private void expandAll(JTree tree) {
         for (int i = 0; i < tree.getRowCount(); i++) {
             tree.expandRow(i);

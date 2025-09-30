@@ -1,10 +1,11 @@
 package fta;
 
-class BasicEvent extends Event {
+class BasicEvent implements Event {
+    private String name;
     private boolean occurred;
 
     public BasicEvent(String name, boolean occurred) {
-        super(name);
+        this.name = name;
         this.occurred = occurred;
     }
 
@@ -14,6 +15,11 @@ class BasicEvent extends Event {
 
     public boolean isOccurred() {
         return occurred;
+    }
+
+    @Override
+    public String getName() {
+        return name;
     }
 
     @Override

@@ -1,10 +1,11 @@
 package fta;
 
-class IntermediateEvent extends Event {
+class IntermediateEvent implements Event {
+    private String name;
     private Gate gate;
 
     public IntermediateEvent(String name, Gate gate) {
-        super(name);
+        this.name = name;
         this.gate = gate;
     }
 
@@ -14,6 +15,11 @@ class IntermediateEvent extends Event {
 
     public void addChild(Event e) {
         gate.addChild(e);
+    }
+
+    @Override
+    public String getName() {
+        return name;
     }
 
     @Override
